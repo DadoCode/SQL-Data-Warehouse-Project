@@ -8,6 +8,9 @@ The project implements data ingestion, cleansing, standardisation, deduplication
 
 ## Architecture
 
+![Data architecture: sources, bronze, silver and gold layers, and consumers](docs/data_architecture.png)
+
+
 ### Bronze — Raw Ingestion
 - Loads CRM and ERP source data with minimal transformation
 - Preserves the original source structure for traceability
@@ -26,6 +29,18 @@ The project implements data ingestion, cleansing, standardisation, deduplication
 - Produces an analytics-ready star schema for reporting and business intelligence
 
 ---
+
+### Data flow
+
+How each source table moves through the three layers into the gold model.
+
+![Data flow from CRM and ERP sources through bronze, silver and gold](docs/data_flow.png)
+
+### Gold model
+
+The analytical model is a star schema: one sales fact table with customer and product dimensions.
+
+![Star schema: dim_customers, fact_sales and dim_products](docs/data_model.png)
 
 ## Project Structure
 
